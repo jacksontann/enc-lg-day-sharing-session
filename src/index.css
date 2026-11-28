@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces/index.css";
+
+@theme {
+  --color-ink: #121214;
+  --color-ink-2: #1c1c21;
+  --color-ink-3: #29292f;
+  --color-paper: #f6f0e6;
+  --color-paper-ink: #2a2622;
+  --color-fun: #e8a33d;
+  --color-personal: #5fb38a;
+  --color-deep: #7c9cf0;
+  --color-faith: #d98aa8;
+  --font-display: "Fraunces Variable", Georgia, serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #ecebe8;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* ---------- Background aurora ---------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora .blob {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.16;
+  transition: background-color 1.2s ease, opacity 1.2s ease;
+}
+.aurora .blob-a {
+  top: -30vmax;
+  left: -25vmax;
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.aurora .blob-b {
+  bottom: -35vmax;
+  right: -30vmax;
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+.aurora .grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.6) 0.5px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(18vmax, 22vmax) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-20vmax, -16vmax) scale(1.1);
+  }
+}
+
+/* ---------- Card flip ---------- */
+.card-scene {
+  perspective: 1400px;
+}
+.card-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+.card-back-pattern {
+  background-color: var(--color-ink-2);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(232, 163, 61, 0.1), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+  background-size:
+    100% 100%,
+    14px 14px;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.09) 48%,
+    rgba(255, 255, 255, 0.02) 55%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: sheen 4.5s ease-in-out 1.2s infinite;
+}
+@keyframes sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  45%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.glow {
+  transition:
+    opacity 900ms ease,
+    background-color 600ms ease;
+}
+
+/* ---------- Enter / leave ---------- */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes leave-skip {
+  to {
+    opacity: 0;
+    transform: translateX(-115%) rotate(-16deg);
+  }
+}
+@keyframes leave-next {
+  to {
+    opacity: 0;
+    transform: translate(40%, -55%) rotate(12deg) scale(0.9);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-deal {
+  animation: deal-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-leave-skip {
+  animation: leave-skip 320ms cubic-bezier(0.55, 0, 0.75, 0.3) forwards;
+}
+.animate-leave-next {
+  animation: leave-next 320ms cubic-bezier(0.55, 0, 0.75, 0.3) forwards;
+}
+.animate-rise {
+  animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pop {
+  animation: pop-in 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora .blob,
+  .sheen,
+  .float,
+  .animate-deal,
+  .animate-leave-skip,
+  .animate-leave-next,
+  .animate-rise,
+  .animate-pop {
+    animation: none !important;
+  }
+  .sheen {
+    display: none;
+  }
+  .card-flip,
+  .glow {
+    transition: none;
+  }
+}
